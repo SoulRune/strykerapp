@@ -187,7 +187,7 @@ class PackageManagerActivity : AppCompatActivity(), SearchView.OnQueryTextListen
   ): List<Pair<PackageModel, Int>> {
     return models
       .map {
-        it to StringDistance.distance(mapper(it.packageInfo).toLowerCase(Locale.ROOT), query.toLowerCase(Locale.ROOT))
+        it to StringDistance.distance(mapper(it.packageInfo).lowercase(Locale.ROOT), query.lowercase(Locale.ROOT))
       }
       .sortedWith { l, r -> r.second.compareTo(l.second) }
       .toList()

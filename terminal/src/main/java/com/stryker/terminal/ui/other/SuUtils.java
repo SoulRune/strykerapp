@@ -105,7 +105,7 @@ public class SuUtils {
     public static Process generateSuProcess(){
         Process process = null;
         try {
-            process = Runtime.getRuntime().exec("su");
+            process = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
         } catch (IOException e) {
             e.printStackTrace();
 

@@ -65,12 +65,12 @@ public final class AcmChannel implements Closeable {
     public static AcmChannel open(@NonNull String nodePath, @NonNull Listener listener) throws IOException {
         configureRaw(nodePath);
 
-        Process rp = Runtime.getRuntime().exec("su");
+        Process rp = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
         rp.getOutputStream().write(("exec cat " + shellQuote(nodePath) + "\n")
                 .getBytes(StandardCharsets.UTF_8));
         rp.getOutputStream().flush();
 
-        Process wp = Runtime.getRuntime().exec("su");
+        Process wp = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
         OutputStream wIn = wp.getOutputStream();
         wIn.write(("exec cat > " + shellQuote(nodePath) + "\n")
                 .getBytes(StandardCharsets.UTF_8));
@@ -134,7 +134,7 @@ public final class AcmChannel implements Closeable {
 
     private static void configureRaw(String nodePath) {
         try {
-            Process p = Runtime.getRuntime().exec("su");
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             p.getOutputStream().write(
                     ("stty -F " + shellQuote(nodePath)
                             + " 115200 cs8 -cstopb -parenb raw -echo -ixon -ixoff -icanon -isig"

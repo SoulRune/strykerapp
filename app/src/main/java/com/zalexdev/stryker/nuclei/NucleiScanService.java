@@ -197,7 +197,7 @@ public class NucleiScanService extends Service {
                 }
                 broadcast(siteId);
             } else {
-            process = Runtime.getRuntime().exec("su");
+            process = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             running.put(siteId, process);
             site.pid = String.valueOf(getPidOfProcess(process));
             persist(site, siteId);

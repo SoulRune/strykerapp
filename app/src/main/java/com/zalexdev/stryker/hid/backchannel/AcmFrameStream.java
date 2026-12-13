@@ -51,7 +51,7 @@ public final class AcmFrameStream implements Closeable {
             throws IOException {
         reapOrphanReaders(nodePath);
         configureRaw(nodePath);
-        Process p = Runtime.getRuntime().exec("su");
+        Process p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
         p.getOutputStream().write(("exec cat " + shellQuote(nodePath) + "\n")
                 .getBytes(StandardCharsets.UTF_8));
         p.getOutputStream().flush();
@@ -131,7 +131,7 @@ public final class AcmFrameStream implements Closeable {
             return;
         }
         try {
-            Process p = Runtime.getRuntime().exec("su");
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             double settleSeconds = REAP_SETTLE_MS / 1000.0;
             p.getOutputStream().write(
                     ("pkill -f 'cat " + nodePath + "' 2>/dev/null; "
@@ -145,7 +145,7 @@ public final class AcmFrameStream implements Closeable {
 
     private static void configureRaw(String nodePath) {
         try {
-            Process p = Runtime.getRuntime().exec("su");
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             p.getOutputStream().write(
                     ("chmod 0666 " + shellQuote(nodePath) + " 2>/dev/null; "
                    + "stty -F " + shellQuote(nodePath)

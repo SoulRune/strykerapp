@@ -61,7 +61,7 @@ public class ScanLocalDevice extends AsyncTask<Void, String, Device> {
             }
         } else {
         try {
-            Process process = Runtime.getRuntime().exec("su");
+            Process process = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             OutputStream stdin = process.getOutputStream();
             InputStream stderr = process.getErrorStream();
             InputStream stdout = process.getInputStream();

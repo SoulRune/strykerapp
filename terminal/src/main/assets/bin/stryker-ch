@@ -167,7 +167,7 @@ done
 # same ctty and does job control fine, so it is the default now; the setsid path stays behind
 # STRYKER_TRY_SETSID=1 for su implementations that hand over no ctty at all. Either way the
 # attempt runs WITHOUT exec, so a failure falls through instead of killing the session.
-exec "$SU" -c '
+exec "$SU" -mm -c '
 . /data/data/com.zalexdev.stryker/files/bootroot_env
 chroot_env() {
     "$BUSYBOX" chroot "$MNT" /usr/bin/env -i \

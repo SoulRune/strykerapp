@@ -62,7 +62,7 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
         }
         boolean ok = false;
         try {
-            process = Runtime.getRuntime().exec("su");
+            process = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             OutputStream stdin = process.getOutputStream();
             InputStream stderr = process.getErrorStream();
             InputStream stdout = process.getInputStream();

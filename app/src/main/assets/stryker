@@ -1,1 +1,1 @@
-su -c "/data/data/com.zalexdev.stryker/files/bash_exec"
+su -mm -c "/data/data/com.zalexdev.stryker/files/bash_exec"

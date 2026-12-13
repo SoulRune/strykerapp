@@ -40,7 +40,7 @@ public final class HidReportStream implements Closeable {
         }
         Process p;
         try {
-            p = Runtime.getRuntime().exec("su");
+            p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
         } catch (IOException e) {
             throw new IOException("Failed to spawn su shell: " + e.getMessage(), e);
         }
@@ -53,7 +53,7 @@ public final class HidReportStream implements Closeable {
 
     private static boolean ensureWritable(String nodePath) {
         try {
-            Process p = Runtime.getRuntime().exec("su");
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-mm"});
             String cmd = "chmod 0666 " + shellQuote(nodePath) + " 2>/dev/null; "
                        + "test -w " + shellQuote(nodePath) + " && exit 0 || exit 1\n";
             p.getOutputStream().write(cmd.getBytes("UTF-8"));
